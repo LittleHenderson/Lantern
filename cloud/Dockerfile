@@ -3,7 +3,7 @@
 #   fly deploy . --config cloud/fly.toml --dockerfile cloud/Dockerfile      (also from the repository root)
 # gitleaks, the secrets scanner, at one version, built from its source (Go checks what it downloads against its
 # public record). Lantern starts it with settings of its own and never with a project's (lantern/security.py).
-FROM golang:1.26 AS gitleaks
+FROM golang:1.27 AS gitleaks
 RUN GOBIN=/out GOTOOLCHAIN=auto CGO_ENABLED=0 go install -ldflags "-X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" \
       github.com/zricethezav/gitleaks/v8@v8.30.1 \
  && test "$(/out/gitleaks version)" = "8.30.1"
